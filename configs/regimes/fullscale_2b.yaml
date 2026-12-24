@@ -1,0 +1,12 @@
+name: "fullscale_2b"
+eligible_tokens: 2000000000
+effective_batch_sequences: 128
+precision: "bf16_autocast_fp32_master"
+cpt_seeds: [101, 202, 303]
+ft_seeds: [11, 22, 33]
+arms:
+  - standard_cpt
+  - unshared_narrow_3layer
+  - token_compressed_matched
+  - shared_private
+test_time_extrapolation_K: [3, 4]

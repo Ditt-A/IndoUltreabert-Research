@@ -1,0 +1,49 @@
+backbone:
+  model_name: "dmis-lab/UltraBERT-150M"
+  revision: "545ac9d9"
+  hidden_size: 768
+  num_layers: 24
+  num_local_layers: 16
+  num_global_layers: 8
+  intermediate_size: 1024
+  insert_after_block: 12
+  max_seq_len: 512
+  rope_theta: 10000.0
+  head_dim: 64
+
+masking_wd:
+  protocol: "whole_word_dual_rate"
+  batch_mix_low_count: 32
+  batch_mix_high_count: 8
+  low_rate: 0.05
+  high_rate: 0.50
+  loss_normalization: "per_sequence_balanced"
+  head_50_checkpoint: "head_50%.pth"
+
+optimizer:
+  name: "adamw_decoupled"
+  base_lr: 5.0e-5
+  mod_lr_at_256: 2.0e-4   # 4 * base_lr, scaled by (256 / w)
+  gate_lr: 5.0e-4         # 10 * base_lr, zero weight decay
+  weight_decay: 0.1
+  alpha_init: 0.02
+  warmup_two_stage_threshold: 0.01
+  warmup_freeze_fraction: 0.075
+
+corpus_mix:
+  total_target_tokens: 2000000000
+  sources:
+    - name: "fineweb2_ind"
+      hf_dataset: "HuggingFaceFW/fineweb-2"
+      subset: "ind_Latn"
+      weight: 0.725
+      target_tokens: 1450000000
+    - name: "indo4b"
+      hf_dataset: "SEACrowd/indo4b"
+      subset: "default"
+      weight: 0.200
+      target_tokens: 400000000
+    - name: "wikipedia_id"
+      local_or_hf: "indoultrabert_wiki_nov2023"
+      weight: 0.075
+      target_tokens: 150000000

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+checkpoints/
+data_cache/
+outputs/
+wandb/
+*.pt
+*.pth
+*.safetensors
+.env

@@ -1,0 +1,55 @@
+arms:
+  standard_cpt:
+    type: "none"
+    width: 0
+    passes: 0
+    swiglu_dim: 0
+    shared_dim: 0
+  full_width_recurrent:
+    type: "full_width"
+    width: 768
+    passes: 3
+    swiglu_dim: 1024
+    shared_dim: 0
+  wide_single_pass:
+    type: "single_pass"
+    width: 512
+    passes: 1
+    swiglu_dim: 832
+    shared_dim: 0
+  unshared_narrow_3layer:
+    type: "unshared_narrow"
+    width: 256
+    passes: 3
+    swiglu_dim: 384
+    shared_dim: 64
+  fully_shared_projections:
+    type: "fully_shared"
+    width: 256
+    passes: 3
+    swiglu_dim: 384
+    shared_dim: 256
+  fully_independent_untied:
+    type: "untied_independent"
+    width: 256
+    passes: 3
+    swiglu_dim: 384
+    shared_dim: 64
+  token_compressed_matched:
+    type: "token_compressed"
+    width: 768
+    passes: 3
+    swiglu_dim: 1024
+    latent_slots: [64, 128, 192]   # (1/8, 1/4, 3/8) at L=512
+  coarse_to_fine_full_res:
+    type: "token_compressed"
+    width: 768
+    passes: 3
+    swiglu_dim: 1024
+    latent_slots: [128, 256, 512]  # (1/4, 1/2, 1) diagnostic
+  shared_private:
+    type: "shared_private"
+    width: 256
+    passes: 3
+    swiglu_dim: 384
+    shared_dim: 64

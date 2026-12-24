@@ -1,0 +1,18 @@
+name: "screening_200m"
+eligible_tokens: 200000000
+effective_batch_sequences: 40
+precision: "bf16_autocast_fp32_master"
+cpt_seeds: [42]
+ft_seeds: [11, 22, 33]
+arms:
+  - standard_cpt
+  - full_width_recurrent
+  - wide_single_pass
+  - unshared_narrow_3layer
+  - fully_shared_projections
+  - fully_independent_untied
+  - token_compressed_matched
+  - coarse_to_fine_full_res
+  - shared_private
+placement_diagnostic_blocks: [8, 12, 16]
+run_peft_loop_probe: true
